@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@1.98.1
+        uses: dtolnay/rust-toolchain@1.100.0
         with:
           components: clippy, rustfmt, llvm-tools-preview
 
@@ -65,12 +65,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ['3.12', '3.13', '3.14']
+        python-version: ['3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: actions/checkout@v4
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@1.98.1
+        uses: dtolnay/rust-toolchain@1.100.0
 
       - name: Record compiler version
         run: rustc --version --verbose
@@ -110,7 +110,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@1.98.1
+        uses: dtolnay/rust-toolchain@1.100.0
 
       # Written before maturin: on Linux the manylinux container creates a
       # root-owned dist/ that the runner user cannot write into afterwards.
@@ -122,10 +122,10 @@ jobs:
       - name: Build wheels
         uses: PyO3/maturin-action@v1
         with:
-          rust-toolchain: '1.98.1'
+          rust-toolchain: '1.100.0'
           before-script-linux: rustc --version --verbose
           working-directory: crates/liq-ta-python
-          args: --locked --release --out dist -i python3.12 -i python3.13 -i python3.14
+          args: --locked --release --out dist -i python3.12 -i python3.13 -i python3.14 -i python3.15
           sccache: 'true'
           manylinux: auto
 
@@ -141,24 +141,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.98.1
+      - uses: dtolnay/rust-toolchain@1.100.0
       - name: Install cargo-deny
         run: cargo install --locked cargo-deny@0.19.1
       - name: Check dependencies
         run: cargo deny --locked check
-
-  msrv:
-    name: Rust 1.95 compatibility
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.95.0
-      - name: Record compiler version
-        run: rustc +1.95.0 --version --verbose
-      - name: Test minimum supported Rust
-        run: cargo +1.95.0 test --locked
-      - name: Check Python bindings on minimum supported Rust
-        run: cargo +1.95.0 check --locked -p liq-ta-python --all-targets
 
   # Non-blocking early warning for newer compilers (RPS-006, RPS-013).
   newer-toolchains:

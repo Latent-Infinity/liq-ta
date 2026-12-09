@@ -4,11 +4,6 @@
 //!
 //! Run with: `cargo run --example volatility_indicators`
 
-#![expect(
-    clippy::needless_range_loop,
-    reason = "index loops mirror the reference formulas across parallel arrays"
-)]
-
 use liq_ta::indicators::{atr, bollinger, donchian};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

@@ -14,8 +14,8 @@ liq-ta is Latent Infinity Quant Technical Analysis: a high-performance technical
 - **Safe**: Comprehensive error handling with actionable messages
 - **Generic**: Works with both `f32` and `f64` data types
 
-The minimum supported Rust version is 1.95. Development and release builds use
-the repository's pinned Rust 1.98.1 toolchain.
+The minimum supported Rust version is 1.100, which is also the repository's
+pinned toolchain for development and release builds.
 
 ## Quick Start
 

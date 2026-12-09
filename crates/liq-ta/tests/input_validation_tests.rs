@@ -349,10 +349,10 @@ fn validation_nan_std_dev_bollinger() {
     // NaN std_dev should still compute but produce NaN bands
     let output = result.unwrap();
     // All computed values should be NaN because NaN × stddev = NaN
-    for i in 2..output.upper.len() {
+    for (i, upper) in output.upper.iter().enumerate().skip(2) {
         // Middle band is SMA which is computed separately
         assert!(
-            output.upper[i].is_nan(),
+            upper.is_nan(),
             "Upper band should be NaN when std_dev is NaN at index {i}"
         );
     }
@@ -365,9 +365,9 @@ fn validation_infinity_std_dev_bollinger() {
 
     // Infinity std_dev should produce infinite bands
     let output = result.unwrap();
-    for i in 2..output.upper.len() {
+    for (i, upper) in output.upper.iter().enumerate().skip(2) {
         assert!(
-            output.upper[i].is_infinite() || output.upper[i].is_nan(),
+            upper.is_infinite() || upper.is_nan(),
             "Upper band should be infinite when std_dev is infinite at index {i}"
         );
     }

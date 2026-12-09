@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (2026-11-22: Rust 1.100.0 and Python 3.15)
+
+- Pinned Rust 1.100.0 and raised the MSRV to 1.100; the separate MSRV CI job is removed because the floor equals the pin.
+- Enabled `cargo::unused_dependencies = "deny"` (RPS-314) and a 7-day registry minimum publish age in `.cargo/config.toml` (RPS-315).
+- Added Python 3.15 to the binding classifiers, CI test matrices, and wheel builds.
+
 ### Added (2026-02-25: SQX parity + Python binding architecture)
 
 - Completed SQX parity/core extension delivery in `liq-ta`:

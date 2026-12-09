@@ -102,6 +102,30 @@ Builds: `maturin build --locked --release` (venv `/tmp/liqta-venv`, CPython 3.12
 - The HEAD wheel keeps its symbol table.
 - **Attribution control:** HEAD built with the old profile (`CARGO_PROFILE_RELEASE_PANIC=abort CARGO_PROFILE_RELEASE_STRIP=true`) produces a 1,316,904 B CLI (`.text` 1,029,688 B), the same file size as `42e4828`. All of the CLI growth therefore comes from the profile change: 428,504 B of symbols, and for unwinding `.text` +162,640 B, `.gcc_except_table` +41,876 B and `.eh_frame` +17,680 B. The source changes add 3,792 B of `.text`.
 
+### Rust 1.100 compiler upgrade
+
+The baseline is commit `3e7fcdc` with Rust 1.98.1; the candidate is the working
+tree with Rust 1.100.0 and the toolchain, lint, feature and Python CI changes.
+Both used Cargo.lock SHA-256
+`bdcb39f85448e0316c8fb54e504bbcd7046704993fa63f118e4935e9b99c53ba`,
+the same release/bench profiles and default features on aarch64 Linux.
+
+An A/B/A Criterion comparison pinned to Cortex-X925 CPU 9 covered the `sma`,
+`aroon`, `obv` and `stochastic` indicator groups at four sizes each, with one
+second warmup and three seconds measurement. Other machine load was present
+(load averages 3–13); baseline repeats differed by up to 16.7%. The 1,000- and
+10,000-element OBV candidate estimates were 5.4% and 5.3% slower, respectively,
+while the corresponding baseline repeats differed by +0.3% and −0.4%. This is a
+possible regression, not a controlled performance gate. The other registered
+benchmark groups were not measured for this upgrade. Raw logs are local at
+`/tmp/rust-upgrade-{pre,post,aa}.log` and are not archived.
+
+The release CLI section sizes reported by `size` were 1,497,536 bytes text and
+38,984 bytes data on 1.98.1, versus 1,480,364 and 38,032 bytes on 1.100.0.
+The existing serialized DHAT allocation test suite passed 15 tests on both
+compilers, including its zero-allocation assertions; it is not a complete
+allocation profile of every indicator.
+
 ## Not verified
 
 - CI: all 17 jobs passed on GitHub at `3ab9127`: Rust tests, MSRV 1.95, stable and beta, Cargo Deny, wheels on 3 OSes, and Python 3.12–3.14 on 3 OSes.

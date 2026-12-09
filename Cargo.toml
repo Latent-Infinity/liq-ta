@@ -7,7 +7,7 @@ default-members = ["crates/liq-ta", "crates/liq-ta-cli"]
 [workspace.package]
 version = "0.1.1"
 edition = "2024"
-rust-version = "1.95"
+rust-version = "1.100"
 license = "MIT"
 repository = "https://github.com/Latent-Infinity/liq-ta"
 authors = ["Latent Infinity"]
@@ -39,6 +39,10 @@ serde_json = "1.0"
 unsafe_code = "forbid"
 unsafe_op_in_unsafe_fn = "deny"
 unused_must_use = "deny"
+
+# RPS-314: Cargo 1.100+ lint; feature-only deps must be optional + `dep:`.
+[workspace.lints.cargo]
+unused_dependencies = "deny"
 
 [workspace.lints.clippy]
 perf = { level = "warn", priority = -1 }

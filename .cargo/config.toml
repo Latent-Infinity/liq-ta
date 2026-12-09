@@ -1,0 +1,3 @@
+# RPS-315: keep versions younger than this window out of new resolves (locked builds unaffected).
+[registry]
+global-min-publish-age = "7 days"

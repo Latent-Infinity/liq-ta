@@ -1,7 +1,7 @@
 # Benchmarking Guide (liq-ta)
 
 Run these commands from the workspace root using the pinned toolchain in
-`rust-toolchain.toml` (the workspace declares Rust 1.95 as its minimum).
+`rust-toolchain.toml` (the workspace declares Rust 1.100 as its minimum).
 
 ## Indicator benchmarks
 

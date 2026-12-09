@@ -17,10 +17,6 @@
 //! Per PRD §7.7: "Synthetic fixtures test edge cases, but real-world data tests robustness."
 
 #![expect(
-    clippy::needless_range_loop,
-    reason = "index loops mirror the reference formulas across parallel arrays"
-)]
-#![expect(
     clippy::manual_clamp,
     reason = "explicit min/max keeps NaN behavior distinct from clamp"
 )]
