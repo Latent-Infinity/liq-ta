@@ -50,7 +50,7 @@ jobs:
         run: cargo test --locked --release --features parallel,serde,precision-fast
 
       - name: Install cargo-llvm-cov
-        run: cargo install --locked cargo-llvm-cov@0.9.1
+        run: cargo install --locked --force cargo-llvm-cov@0.9.1
 
       - name: Line coverage floor (RPS-313)
         run: cargo llvm-cov --locked --features parallel,serde --fail-under-lines 90
